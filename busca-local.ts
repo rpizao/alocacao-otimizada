@@ -1,10 +1,10 @@
 import { Tarefa } from "./app";
 
-export const buscarOtimoLocal = (backlog: Tarefa[], capacidade: number): Tarefa[] => {
-    // Ordena o backlog por valor ponderado (valor agregado / esforço) em ordem decrescente
-    backlog.sort((a, b) => (b.valorPonderado! - a.valorPonderado!));
+export const buscaLocal = (backlog: Tarefa[], capacidade: number): Tarefa[] => {
+    // Ordena o backlog por eficiência (valor agregado / esforço) em ordem decrescente
+    backlog.sort((a, b) => (b.eficiencia! - a.eficiencia!));
 
-    // Selecinando primeiro ótimo local usando a heurística gulosa
+    // Selecionando ótimo local usando a heurística gulosa
     let solucaoGulosa: Tarefa[] = [];
     let capacidadeRestante = capacidade;
     for (const tarefa of backlog) {
@@ -13,12 +13,12 @@ export const buscarOtimoLocal = (backlog: Tarefa[], capacidade: number): Tarefa[
             capacidadeRestante -= tarefa.esforco;
         }
     }
-    // Remove as tarefas selecionadas do backlog
-    backlog = backlog.filter(t => !solucaoGulosa.includes(t));
     return solucaoGulosa;
 };
 
-export const calcularValorPonderado = (tarefa: Tarefa): number => {
+
+
+export const calcularEficiencia = (tarefa: Tarefa): number => {
     return tarefa.valorAgregado / tarefa.esforco;
 };
 
@@ -30,9 +30,11 @@ export const calcularEsforcoTotal = (solucao: Tarefa[]): number => {
     return solucao.reduce((total, tarefa) => total + tarefa.esforco, 0);
 };
 
-export const buscaLocal = (solucaoInicial: Tarefa[], capacidade: number): Tarefa[] => {
-    let melhorSolucao = solucaoInicial;
-    let melhorValor = calcularValorTotal(melhorSolucao);
-    let melhorEsforco = calcularEsforcoTotal(melhorSolucao);
-    return melhorSolucao;
+export const verificarNovoOtimoLocalEncontrado = (novaSolucao: Tarefa[], melhorSolucaoAtual?: Tarefa[]): boolean => {
+    if (melhorSolucaoAtual === undefined) {
+        return true; // Se não houver uma melhor solução atual, qualquer nova solução é considerada um ótimo local
+    }
+    const valorTotal = calcularValorTotal(novaSolucao);
+    const melhorValor = calcularValorTotal(melhorSolucaoAtual);
+    return valorTotal > melhorValor; // Retorna true se a nova solução for melhor que a melhor solução atual
 };

@@ -34,14 +34,15 @@ O ILS é aplicado para encontrar alocações de força de trabalho de alta quali
 
 1. **Construção da Solução Inicial**: Seleção gulosa de membros com melhor razão valor/esforço
 2. **Busca Local**: Melhoria iterativa da solução atual
-3. **Perturbação**: Operadores que modificam a solução:
-    **Alocação de força de trabalho**
-    - **Remoção**: Retirar membros do time da alocação atual (liberar capacidade)
-    - **Inclusão**: Adicionar membros do time à alocação atual (se houver capacidade disponível)
-    **Swap**
+3. **Perturbação**: Serão implementados ciclos de **realocação da força de trabalho** afim de verificar se a redistribuição de esforços em diferentes "squads" pode trazer melhores resultados.
+    Operadores que modificam a solução:
+    **Swap orientada ao maior esforço**
     - **Remoção**: Remove tarefas de alto esforço
     - **Inclusão**: Inclui tarefas com menor esforço e melhor valor agregado
-    **Troca múltipla**
+    **Swap orientada ao menor valor ponderado**
+    - **Remoção**: Remove tarefas de menor valor ponderado (menos eficiente)
+    - **Inclusão**: Inclui tarefas com maior valor agregado
+    **Troca múltipla aleatória**
     - **Remoção**: Remove N tarefas
     - **Inclusão**: Inclui M tarefas, sempre respeitando a capacidade ociosa
 4. **Critério de Aceitação**: Aceitar novas soluções se forem melhores que o último resultado
