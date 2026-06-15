@@ -1,4 +1,9 @@
-import { Tarefa } from "./app";
+export interface Tarefa {
+    nome: string;
+    esforco: number;   // Tempo estimado pelo time para completar a tarefa ("peso" na mochila)
+    valorAgregado: number;   // Valor agregado da entrega informado pela área de negócios
+    eficiencia?: number;  // Valor ponderado (valor agregado / esforço), calculado posteriormente
+}
 
 export const buscaLocal = (backlog: Tarefa[], capacidade: number): Tarefa[] => {
     // Ordena o backlog por eficiência (valor agregado / esforço) em ordem decrescente
@@ -15,8 +20,6 @@ export const buscaLocal = (backlog: Tarefa[], capacidade: number): Tarefa[] => {
     }
     return solucaoGulosa;
 };
-
-
 
 export const calcularEficiencia = (tarefa: Tarefa): number => {
     return tarefa.valorAgregado / tarefa.esforco;

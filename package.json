@@ -1,0 +1,27 @@
+{
+  "name": "problemadamochila",
+  "version": "1.0.0",
+  "description": "Este projeto implementa uma solução para otimizar a alocação de força de trabalho em um time, utilizando a metaheurística **Iterated Local Search (ILS)**, baseada no clássico Problema da Mochila.",
+  "scripts": {
+    "dev": "ts-node src/app.ts",
+    "debug-dev": "node --inspect=9229 -r ts-node/register src/app.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rpizao/alocacao-otimizada.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rpizao/alocacao-otimizada/issues"
+  },
+  "homepage": "https://github.com/rpizao/alocacao-otimizada#readme",
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}

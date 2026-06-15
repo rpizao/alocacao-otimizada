@@ -9,15 +9,8 @@
 //  Autor: Rafael Pizão
 // ============================================================
 
-import { buscaLocal, calcularEficiencia, calcularValorTotal, verificarNovoOtimoLocalEncontrado } from "./busca-local";
+import { buscaLocal, calcularEficiencia, calcularEsforcoTotal, calcularValorTotal, Tarefa, verificarNovoOtimoLocalEncontrado } from "./busca-local";
 import { definirIndicesAleatoriosUnicos } from "./funcoes-auxiliares";
-
-export interface Tarefa {
-    nome: string;
-    esforco: number;   // Tempo estimado pelo time para completar a tarefa ("peso" na mochila)
-    valorAgregado: number;   // Valor agregado da entrega informado pela área de negócios
-    eficiencia?: number;  // Valor ponderado (valor agregado / esforço), calculado posteriormente
-}
 
 // Inicializando variáveis
 const capacidadeAtual = 100;
@@ -69,38 +62,37 @@ for (const capacidade of capacidadesTeste) {
 
     // Ótimo local definido pelo valor total agregado das tarefas selecionadas
     console.log(`Solução para capacidade de ${capacidade} pontos de esforço:`);
-    console.table(otimoLocalValorPonderado.map(t => ({ Nome: t.nome, Esforço: t.esforco, "Valor Agregado": t.valorAgregado, "Eficiência": t.eficiencia })));
-    console.log(`Ótimo local: ${calcularValorTotal(otimoLocalValorPonderado)}.`);
 
     if (verificarNovoOtimoLocalEncontrado(otimoLocalValorPonderado, otimoLocal)) {
         otimoLocal = otimoLocalValorPonderado; // Atualiza o ótimo local se a nova solução for melhor
         console.log("Novo ótimo local encontrado após Swap!");
+        console.table(otimoLocalValorPonderado.map(t => ({ Nome: t.nome, Esforço: t.esforco, "Valor Agregado": t.valorAgregado, "Eficiência": t.eficiencia })));
+        console.log(`Ótimo local: Esforço: ${calcularEsforcoTotal(otimoLocalValorPonderado)}, Valor Agregado: ${calcularValorTotal(otimoLocalValorPonderado)}.`);
     }
 
     // Swap orientada ao maior esforço
     backlog.sort((a, b) => (b.esforco - a.esforco));
     const backlogSemTarefaMaiorEsforco = backlog.filter((_, i) => i !== 0); // Remove a tarefa de maior esforço (Aplicativo mobile, 55 pontos) para abrir espaço para outras tarefas menores
     const novaSolucao = buscaLocal(backlogSemTarefaMaiorEsforco, capacidade);
-    console.log("Solução após Swap:");
-    console.table(novaSolucao.map(t => ({ Nome: t.nome, Esforço: t.esforco, "Valor Agregado": t.valorAgregado, "Eficiência": t.eficiencia })));
-    console.log(`Ótimo local: ${calcularValorTotal(novaSolucao)}.`);
 
     if (verificarNovoOtimoLocalEncontrado(novaSolucao, otimoLocal)) {
         otimoLocal = novaSolucao; // Atualiza o ótimo local se a nova solução for melhor
         console.log("Novo ótimo local encontrado após Swap!");
+        console.table(novaSolucao.map(t => ({ Nome: t.nome, Esforço: t.esforco, "Valor Agregado": t.valorAgregado, "Eficiência": t.eficiencia })));
+        console.log(`Ótimo local: Esforço: ${calcularEsforcoTotal(novaSolucao)}, Valor Agregado: ${calcularValorTotal(novaSolucao)}.`);
     }
 
     // Swap orientada ao menor valor ponderado
     backlog.sort((a, b) => (a.eficiencia! - b.eficiencia!));
     const backlogSemTarefaMenorValorPonderado = backlog.filter((_, i) => i !== 0); // Remove a tarefa de menor valor ponderado para abrir espaço para outras tarefas
     const segundaSolucao = buscaLocal(backlogSemTarefaMenorValorPonderado, capacidade);
-    console.log("Solução após Swap (Menor Valor Ponderado):");
-    console.table(segundaSolucao.map(t => ({ Nome: t.nome, Esforço: t.esforco, "Valor Agregado": t.valorAgregado, "Eficiência": t.eficiencia })));
-    console.log(`Ótimo local: ${calcularValorTotal(segundaSolucao)}.`);
+
 
     if (verificarNovoOtimoLocalEncontrado(segundaSolucao, otimoLocal)) {
         otimoLocal = segundaSolucao; // Atualiza o ótimo local se a nova solução for melhor
         console.log("Novo ótimo local encontrado após Swap (Menor Valor Ponderado)!");
+        console.table(segundaSolucao.map(t => ({ Nome: t.nome, Esforço: t.esforco, "Valor Agregado": t.valorAgregado, "Eficiência": t.eficiencia })));
+        console.log(`Ótimo local: Esforço: ${calcularEsforcoTotal(segundaSolucao)}, Valor Agregado: ${calcularValorTotal(segundaSolucao)}.`);
     }
 
     // Troca múltipla aleatória
@@ -108,16 +100,15 @@ for (const capacidade of capacidadesTeste) {
     const indicesAleatorios = definirIndicesAleatoriosUnicos(backlog.length);
     const backlogSemTarefasAleatorias = backlog.filter((_, i) => !indicesAleatorios.includes(i));
     const terceiraSolucao = buscaLocal(backlogSemTarefasAleatorias, capacidade);
-    console.log("Solução após Troca Múltipla:");
-    console.table(terceiraSolucao.map(t => ({ Nome: t.nome, Esforço: t.esforco, "Valor Agregado": t.valorAgregado, "Eficiência": t.eficiencia })));
-    console.log(`Ótimo local: ${calcularValorTotal(terceiraSolucao)}.`);
 
     if (verificarNovoOtimoLocalEncontrado(terceiraSolucao, otimoLocal)) {
         otimoLocal = terceiraSolucao; // Atualiza o ótimo local se a nova solução for melhor
         console.log("Novo ótimo local encontrado após Troca Múltipla!");
+        console.table(terceiraSolucao.map(t => ({ Nome: t.nome, Esforço: t.esforco, "Valor Agregado": t.valorAgregado, "Eficiência": t.eficiencia })));
+        console.log(`Ótimo local: Esforço: ${calcularEsforcoTotal(terceiraSolucao)}, Valor Agregado: ${calcularValorTotal(terceiraSolucao)}.`);
     }
 }
-
+/* 
 console.log("Ótimo local final encontrado:");
 console.table(otimoLocal?.map(t => ({ Nome: t.nome, Esforço: t.esforco, "Valor Agregado": t.valorAgregado, "Eficiência": t.eficiencia })));
-console.log(`Valor total agregado do ótimo local final: ${calcularValorTotal(otimoLocal!)}.`);
+console.log(`Valor total agregado do ótimo local final: ${calcularValorTotal(otimoLocal!)}.`); */
